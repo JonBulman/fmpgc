@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FMPGC Membership Communication &amp; Administration System — Documentation</title>
+  <style>
+    :root {
+      --color-primary: #810E49;
+      --color-primary-dark: #650B39;
+      --color-accent: #FFC857;
+      --color-background: #FAF7F8;
+      --color-surface: #FFFFFF;
+      --color-surface-subtle: #F6F1F4;
+      --color-code-bg: #F4EFF2;
+      --color-text: #25202A;
+      --color-muted: #57505A;
+      --color-border: #E8DFE4;
+      --radius: 12px;
+      --content-width: 1100px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-text);
+      background-color: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip link for keyboard accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      background-color: var(--color-accent);
+      color: var(--color-text);
+      font-weight: bold;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: underline;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      outline: 3px solid var(--color-primary-dark);
+      outline-offset: 2px;
+    }
+
+    /* Focus states */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    .site-header a:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* Container */
+    .container {
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--color-accent);
+      padding: 32px 0 24px;
+    }
+
+    .club-eyebrow {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin: 0 0 8px;
+    }
+
+    .site-header h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 1.2;
+      font-weight: bold;
+      color: #FFFFFF;
+      max-width: 26ch;
+    }
+
+    .header-subtitle {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #FAF7F8;
+      max-width: 68ch;
+    }
+
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .top-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      background-color: var(--color-primary-dark);
+      color: var(--color-accent);
+    }
+
+    /* Main content */
+    main {
+      padding: 32px 0 48px;
+    }
+
+    .doc-section {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 8px rgba(37, 32, 42, 0.03);
+    }
+
+    .doc-section:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Typography */
+    h2 {
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--color-primary);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--color-text);
+    }
+
+    h3:first-of-type {
+      margin-top: 20px;
+    }
+
+    h4 {
+      margin: 24px 0 10px;
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--color-primary);
+    }
+
+    p {
+      margin: 0 0 16px;
+      max-width: 72ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted-note {
+      font-size: 15px;
+      color: var(--color-muted);
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--color-primary-dark);
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 24px;
+      max-width: 72ch;
+    }
+
+    ul:last-child, ol:last-child {
+      margin-bottom: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li > ul, li > ol {
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Overview highlights grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .overview-item {
+      background-color: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .overview-label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .overview-value {
+      font-size: 15px;
+      color: var(--color-text);
+    }
+
+    /* Two-column feature cards inside Features section */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .feature-box {
+      background-color: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+
+    .feature-box h3 {
+      margin-top: 0;
+      color: var(--color-primary);
+      font-size: 19px;
+    }
+
+    /* Table of Contents */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px 32px;
+      max-width: 100%;
+    }
+
+    .toc-list {
+      margin: 0;
+      padding-left: 20px;
+      max-width: none;
+    }
+
+    .toc-list > li {
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .toc-list ul {
+      margin-top: 6px;
+      font-weight: normal;
+    }
+
+    .toc-list a {
+      display: inline-block;
+      padding: 2px 0;
+    }
+
+    /* Inline code & Code blocks */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.9em;
+      background-color: var(--color-code-bg);
+      color: var(--color-text);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--color-border);
+    }
+
+    .code-block-wrapper {
+      position: relative;
+      margin: 16px 0 20px;
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      background-color: var(--color-code-bg);
+      overflow: hidden;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px 6px 16px;
+      background-color: #ECE4E9;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--color-muted);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      min-width: 72px;
+      padding: 4px 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--color-primary);
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-primary);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--color-text);
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Callouts */
+    .callout {
+      margin: 20px 0;
+      padding: 16px 20px;
+      background-color: var(--color-surface-subtle);
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      max-width: 72ch;
+    }
+
+    .callout-title {
+      font-weight: bold;
+      color: var(--color-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15px;
+      background-color: var(--color-surface);
+    }
+
+    thead {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    th {
+      padding: 12px 16px;
+      font-weight: bold;
+      border-bottom: 2px solid var(--color-primary-dark);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #FCF9FB;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section utility bar */
+    .section-top-link {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border);
+      font-size: 14px;
+    }
+
+    .section-top-link a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--color-muted);
+      font-weight: bold;
+    }
+
+    .section-top-link a:hover {
+      color: var(--color-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-top: 4px solid var(--color-accent);
+      padding: 32px 0;
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .site-footer p {
+      margin: 0;
+      font-size: 15px;
+      color: #FAF7F8;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      background-color: #FFFFFF;
+      color: var(--color-primary);
+      font-weight: bold;
+      font-size: 15px;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 2px solid #FFFFFF;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .footer-btn:hover {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .site-header {
+        padding: 24px 0 20px;
+      }
+
+      .site-header h1 {
+        font-size: 28px;
+      }
+
+      main {
+        padding: 24px 0 32px;
+      }
+
+      .doc-section {
+        padding: 20px 16px;
+        margin-bottom: 24px;
+      }
+
+      h2 {
+        font-size: 23px;
+      }
+
+      h3 {
+        font-size: 19px;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background-color: #FFFFFF;
+        color: #000000;
+        font-size: 12pt;
+      }
+
+      .skip-link,
+      .top-nav,
+      .copy-btn,
+      .section-top-link,
+      .footer-btn {
+        display: none !important;
+      }
+
+      .site-header,
+      .site-footer {
+        background-color: #FFFFFF;
+        color: #000000;
+        border-color: #810E49;
+      }
+
+      .site-header h1,
+      .club-eyebrow,
+      .header-subtitle,
+      .site-footer p {
+        color: #000000;
+      }
+
+      .doc-section {
+        border: 1px solid #CCCCCC;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="club-eyebrow">Flushing &amp; Mylor Pilot Gig Club (FMPGC)</p>
+      <h1>FMPGC Membership Communication &amp; Administration System</h1>
+      <p class="header-subtitle">
+        A Python-based email automation tool for managing club membership communications, onboarding, renewals, and bulk broadcasts via the Gmail API.
+      </p>
+      <nav class="top-nav" aria-label="Quick section links">
+        <a href="#table-of-contents">Contents</a>
+        <a href="#features">Features</a>
+        <a href="#installation">Installation</a>
+        <a href="#google-oauth-gmail-api-setup">Google API Setup</a>
+        <a href="#configuration">Configuration</a>
+        <a href="#usage">Usage</a>
+        <a href="#building-packaging-standalone-releases-zip">Packaging</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+
+    <!-- Overview -->
+    <section class="doc-section" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Overview</h2>
+      <p>
+        A Python-based email automation tool for managing membership communications for <strong>Flushing &amp; Mylor Pilot Gig Club (FMPGC)</strong>.
+      </p>
+      <p>
+        The application reads member details from a CSV file, merges member-specific data into HTML email templates, and sends personalised emails via the Gmail API. It includes both a desktop GUI (<code>fmpgc_gui.py</code>) and a command-line interface (<code>fmpgc.py</code>), supporting routine membership administration—including new member invitations, payment requests, renewal reminders, onboarding emails, expiry notifications, and custom bulk broadcasts.
+      </p>
+
+      <div class="overview-grid">
+        <div class="overview-item">
+          <span class="overview-label">Interfaces</span>
+          <span class="overview-value">Desktop GUI (<code>fmpgc_gui.py</code>) &amp; CLI (<code>fmpgc.py</code>)</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">Sender Accounts</span>
+          <span class="overview-value">Membership &amp; IT Gmail accounts via OAuth 2.0</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">Member Data Source</span>
+          <span class="overview-value"><code>data/fmpgc_members.csv</code> (Windows-1252)</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">Runtime Requirement</span>
+          <span class="overview-value">Python 3.10 or later (or standalone zip release)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <section class="doc-section" id="table-of-contents" aria-labelledby="toc-heading">
+      <h2 id="toc-heading">Table of Contents</h2>
+      <div class="toc-grid">
+        <ul class="toc-list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#installation">Installation</a></li>
+          <li><a href="#google-oauth-gmail-api-setup">Google OAuth &amp; Gmail API Setup</a></li>
+          <li><a href="#configuration">Configuration</a></li>
+          <li><a href="#membership-csv-format">Membership CSV Format</a></li>
+          <li>
+            <a href="#usage">Usage</a>
+            <ul>
+              <li><a href="#running-the-application">Running the Application</a></li>
+              <li><a href="#command-line-arguments">Command-Line Arguments</a></li>
+              <li><a href="#menu-options">Menu Options</a></li>
+              <li><a href="#email-delivery-modes">Email Delivery Modes</a></li>
+              <li><a href="#tailored-broadcast-emails">Tailored Broadcast Emails</a></li>
+            </ul>
+          </li>
+        </ul>
+        <ul class="toc-list">
+          <li>
+            <a href="#building-packaging-standalone-releases-zip">Building &amp; Packaging Standalone Releases (.zip)</a>
+            <ul>
+              <li><a href="#macos-standalone-build">macOS Standalone Build</a></li>
+              <li><a href="#windows-standalone-build-exe">Windows Standalone Build (.exe)</a></li>
+              <li><a href="#distributing-running-the-zip-release">Distributing &amp; Running the Zip Release</a></li>
+            </ul>
+          </li>
+          <li><a href="#email-templates">Email Templates</a></li>
+          <li><a href="#logging-rate-limiting">Logging &amp; Rate Limiting</a></li>
+          <li><a href="#project-structure">Project Structure</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#future-enhancements">Future Enhancements</a></li>
+          <li><a href="#licence-author">Licence &amp; Author</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="doc-section" id="features" aria-labelledby="features-heading">
+      <h2 id="features-heading">Features</h2>
+
+      <div class="feature-grid">
+        <div class="feature-box">
+          <h3>Membership Communications</h3>
+          <ul>
+            <li>Invite prospective members to join</li>
+            <li>Request membership payments</li>
+            <li>Send membership renewal invitations</li>
+            <li>Confirm completed renewals</li>
+            <li>Notify members of upcoming membership expiry</li>
+            <li>Notify members of expired memberships</li>
+          </ul>
+        </div>
+
+        <div class="feature-box">
+          <h3>IT Administration</h3>
+          <ul>
+            <li>Welcome newly added members</li>
+            <li>Send EasyTeam invitation emails</li>
+            <li>Automatically CC the membership inbox on relevant IT onboarding actions</li>
+            <li>Manage member onboarding and account change notifications</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Template Personalisation</h3>
+      <p>
+        Email templates support dynamic variable substitution using any column header from row one of the membership CSV file:
+      </p>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>HTML Template Example</span>
+          <button type="button" class="copy-btn" aria-label="Copy HTML template snippet">Copy</button>
+        </div>
+        <pre><code>&lt;p&gt;Hello {{Name}},&lt;/p&gt;
+&lt;p&gt;Your registered membership email is {{Email}}.&lt;/p&gt;</code></pre>
+      </div>
+
+      <p>
+        All <code>{{ColumnName}}</code> placeholders are automatically replaced with the corresponding value from each member's row.
+      </p>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Requirements -->
+    <section class="doc-section" id="requirements" aria-labelledby="requirements-heading">
+      <h2 id="requirements-heading">Requirements</h2>
+      <ul>
+        <li><strong>Python 3.10 or later</strong> (required for <code>match</code>/<code>case</code> syntax and <code>zoneinfo</code>)</li>
+        <li><strong>Gmail API credentials</strong> (OAuth 2.0 client JSON files for the IT and Membership Google accounts)</li>
+        <li><strong>Google OAuth token files</strong> (generated automatically on first sign-in)</li>
+        <li><strong>Member data CSV file</strong> (<code>data/fmpgc_members.csv</code>)</li>
+      </ul>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Installation -->
+    <section class="doc-section" id="installation" aria-labelledby="installation-heading">
+      <h2 id="installation-heading">Installation</h2>
+
+      <h3>1. Clone the Repository</h3>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Copy clone repository commands">Copy</button>
+        </div>
+        <pre><code>git clone https://github.com/JonBulman/fmpgc.git
+cd fmpgc</code></pre>
+      </div>
+
+      <h3>2. Create and Activate a Virtual Environment</h3>
+      <p><strong>macOS / Linux:</strong></p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Bash / Zsh</span>
+          <button type="button" class="copy-btn" aria-label="Copy macOS and Linux virtual environment commands">Copy</button>
+        </div>
+        <pre><code>python3 -m venv .venv
+source .venv/bin/activate</code></pre>
+      </div>
+
+      <p><strong>Windows (PowerShell):</strong></p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>PowerShell</span>
+          <button type="button" class="copy-btn" aria-label="Copy Windows PowerShell virtual environment commands">Copy</button>
+        </div>
+        <pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1</code></pre>
+      </div>
+
+      <h3>3. Install Dependencies</h3>
+      <p>Install dependencies directly:</p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Copy pip install requirements command">Copy</button>
+        </div>
+        <pre><code>pip install -r requirements.txt</code></pre>
+      </div>
+
+      <p>Or install as a package (recommended to enable the <code>fmpgc</code> CLI command):</p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Copy pip install package command">Copy</button>
+        </div>
+        <pre><code>pip install .</code></pre>
+      </div>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Google OAuth & Gmail API Setup -->
+    <section class="doc-section" id="google-oauth-gmail-api-setup" aria-labelledby="oauth-heading">
+      <h2 id="oauth-heading">Google OAuth &amp; Gmail API Setup</h2>
+      <p>
+        Because the application sends emails via the Gmail API from two accounts (IT and Membership), you need OAuth 2.0 Desktop App credentials from Google Cloud Console.
+      </p>
+
+      <h3>1. Create a Google Cloud Project</h3>
+      <ol>
+        <li>Go to the <a href="https://console.cloud.google.com/">Google Cloud Console</a>.</li>
+        <li>Click the project selector in the top-left bar and choose <strong>New Project</strong>.</li>
+        <li>Give the project a recognisable name (e.g., <code>FMPGC Membership Mailer</code>) and click <strong>Create</strong>.</li>
+        <li>Make sure the newly created project is selected.</li>
+      </ol>
+
+      <h3>2. Enable the Gmail API</h3>
+      <ol>
+        <li>In the left navigation menu, go to <strong>APIs &amp; Services &gt; Library</strong>.</li>
+        <li>Search for <strong>Gmail API</strong>.</li>
+        <li>Click <strong>Gmail API</strong> and select <strong>Enable</strong>.</li>
+      </ol>
+
+      <h3>3. Configure the OAuth Consent Screen</h3>
+      <ol>
+        <li>Go to <strong>Google Auth Platform</strong> (or <strong>APIs &amp; Services &gt; OAuth consent screen</strong>).</li>
+        <li>
+          Click <strong>Get Started</strong> (if not yet configured) and fill in the app details:
+          <ul>
+            <li><strong>App name:</strong> <code>FMPGC Membership Mailer</code></li>
+            <li><strong>User support email:</strong> Your IT or Membership email address</li>
+            <li><strong>Audience:</strong> Select <strong>External</strong> (unless using a Google Workspace organisation account, in which case choose <strong>Internal</strong>)</li>
+            <li><strong>Contact information:</strong> Your IT admin email address</li>
+          </ul>
+        </li>
+        <li>Under <strong>Audience &gt; Test users</strong> (required while the app is in <strong>Testing</strong> status), click <strong>Add users</strong> and add both the <strong>IT email address</strong> and the <strong>Membership email address</strong>.</li>
+        <li>Under <strong>Data Access</strong> (or <strong>Scopes</strong>), add the Gmail API scope required for sending emails (e.g., <code>https://www.googleapis.com/auth/gmail.send</code>).</li>
+        <li>Save your changes.</li>
+      </ol>
+
+      <h3>4. Create OAuth 2.0 Client Credentials</h3>
+      <ol>
+        <li>Go to <strong>Google Auth Platform &gt; Clients</strong> (or <strong>APIs &amp; Services &gt; Credentials</strong>).</li>
+        <li>Click <strong>Create Client</strong> (or <strong>+ Create Credentials &gt; OAuth client ID</strong>).</li>
+        <li>Set <strong>Application type</strong> to <strong>Desktop app</strong>.</li>
+        <li>Give it a name (e.g., <code>FMPGC Desktop Client</code>) and click <strong>Create</strong>.</li>
+        <li>Click <strong>Download JSON</strong> to save the credentials file to your computer.</li>
+      </ol>
+
+      <div class="callout" role="note">
+        <p>
+          <span class="callout-title">Tip:</span> Both the IT and Membership accounts can use copies of the same Desktop OAuth client JSON file (provided both email addresses are listed as test users), or you can create a separate Google Cloud project/client for each account. However, each account <strong>must</strong> point to its own distinct token file in <code>fmpgc_settings.json</code>.
+        </p>
+      </div>
+
+      <h3>5. Place Credentials and Generate OAuth Tokens</h3>
+      <ol>
+        <li>Rename/copy the downloaded JSON file(s) to match the paths configured in <code>data/fmpgc_settings.json</code> (for example, <code>credentials_it.json</code> and <code>credentials_membership.json</code>).</li>
+        <li>
+          The first time you send an email from either the <strong>Membership</strong> or <strong>IT</strong> account, a browser window will open asking you to sign in to Google and grant permission:
+          <ul>
+            <li>Sign in with the <strong>corresponding account</strong> (IT account for IT menu options; Membership account for Membership menu options).</li>
+            <li>If you see a <em>"Google hasn't verified this app"</em> warning (normal for internal/testing apps), click <strong>Advanced &gt; Go to FMPGC Membership Mailer (unsafe)</strong> and grant access.</li>
+          </ul>
+        </li>
+        <li>Once authorised, the application will automatically create <code>token_it.json</code> and/or <code>token_membership.json</code> for future runs.</li>
+      </ol>
+
+      <div class="callout" role="note">
+        <p>
+          <span class="callout-title">Note on Token Expiry:</span> While a Google OAuth app with an <strong>External</strong> audience remains in <strong>Testing</strong> mode, refresh tokens expire after <strong>7 days</strong>. If authentication fails with an <code>invalid_grant</code> error, delete the expired <code>token_*.json</code> file and re-run the script to re-authorise.
+        </p>
+      </div>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Configuration -->
+    <section class="doc-section" id="configuration" aria-labelledby="config-heading">
+      <h2 id="config-heading">Configuration</h2>
+      <p>By default, the application loads its configuration from <code>data/fmpgc_settings.json</code>.</p>
+
+      <h3>Example <code>data/fmpgc_settings.json</code></h3>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>JSON</span>
+          <button type="button" class="copy-btn" aria-label="Copy example fmpgc_settings.json">Copy</button>
+        </div>
+        <pre><code>{
+    "FMPGC_IT_EMAIL": "fmpgc_it@gmail.com",
+    "GOOGLE_FMPGC_IT_CREDENTIALS": "your it credentials file.json",
+    "GOOGLE_FMPGC_IT_TOKEN": "your it token file.json",
+
+    "FMPGC_MEMBERSHIP_EMAIL": "fmpgcmembership@gmail.com",
+    "GOOGLE_FMPGC_MEMBERSHIP_CREDENTIALS": "your membership credentials file.json",
+    "GOOGLE_FMPGC_MEMBERSHIP_TOKEN": "your membership token file.json",
+    
+    "FMPGC_BCC_EMAILS": "chair.fmpgc@gmail.com"
+}</code></pre>
+      </div>
+
+      <h3>Configuration Variables</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Setting</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GOOGLE_FMPGC_IT_CREDENTIALS</code></td>
+              <td>Path to Gmail API credentials JSON for the IT account</td>
+            </tr>
+            <tr>
+              <td><code>GOOGLE_FMPGC_IT_TOKEN</code></td>
+              <td>Path to OAuth token file for the IT account</td>
+            </tr>
+            <tr>
+              <td><code>GOOGLE_FMPGC_MEMBERSHIP_CREDENTIALS</code></td>
+              <td>Path to Gmail API credentials JSON for the Membership account</td>
+            </tr>
+            <tr>
+              <td><code>GOOGLE_FMPGC_MEMBERSHIP_TOKEN</code></td>
+              <td>Path to OAuth token file for the Membership account</td>
+            </tr>
+            <tr>
+              <td><code>FMPGC_IT_EMAIL</code></td>
+              <td>Sender email address for IT administration emails</td>
+            </tr>
+            <tr>
+              <td><code>FMPGC_MEMBERSHIP_EMAIL</code></td>
+              <td>Sender email address for Membership emails</td>
+            </tr>
+            <tr>
+              <td><code>FMPGC_BCC_EMAILS</code></td>
+              <td>Committee email address(es) BCC'd on applicable new member emails</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Membership CSV Format -->
+    <section class="doc-section" id="membership-csv-format" aria-labelledby="csv-heading">
+      <h2 id="csv-heading">Membership CSV Format</h2>
+      <p>
+        The application reads member records from <code>&lt;data-folder&gt;/fmpgc_members.csv</code> (or from the file specified in the command line) using <code>cp1252</code> (Windows-1252) encoding and automatically drops completely blank rows.
+      </p>
+
+      <h3>Required Columns</h3>
+      <p>The script requires the following column headers to be present in row 1:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Column</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Name</code></td>
+              <td>Member's name</td>
+            </tr>
+            <tr>
+              <td><code>Email</code></td>
+              <td>Member's email address</td>
+            </tr>
+            <tr>
+              <td><code>Invite Link</code></td>
+              <td>Invitation URL (validated on startup)</td>
+            </tr>
+            <tr>
+              <td><code>Membership Type</code></td>
+              <td>Member category (used to determine committee BCC rules; e.g., <code>Concessionary (FXU)</code> members are excluded from committee BCCs in direct mode)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Any additional columns added to the CSV are automatically available as <code>{{ColumnName}}</code> placeholders in your HTML templates. On startup, the script prints the full list of available template variables.
+      </p>
+
+      <h3>Example CSV</h3>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>CSV</span>
+          <button type="button" class="copy-btn" aria-label="Copy example CSV rows">Copy</button>
+        </div>
+        <pre><code>Name,Email,Invite Link,Membership Type
+Jane Doe,jane@example.com,https://example.com/invite/123,Adult
+John Smith,john@example.com,https://example.com/invite/456,Concessionary (FXU)</code></pre>
+      </div>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Usage -->
+    <section class="doc-section" id="usage" aria-labelledby="usage-heading">
+      <h2 id="usage-heading">Usage</h2>
+
+      <h3 id="running-the-application">Running the Application</h3>
+      <p><strong>GUI Mode (Recommended for desktop use):</strong></p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Copy GUI launch command">Copy</button>
+        </div>
+        <pre><code>python src/fmpgc_package/fmpgc_gui.py</code></pre>
+      </div>
+
+      <p><strong>CLI Mode:</strong></p>
+      <p>If installed as a package:</p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Copy CLI package command">Copy</button>
+        </div>
+        <pre><code>fmpgc</code></pre>
+      </div>
+
+      <p>Or run directly with Python:</p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Copy direct Python CLI command">Copy</button>
+        </div>
+        <pre><code>python src/fmpgc_package/fmpgc.py</code></pre>
+      </div>
+
+      <h3 id="command-line-arguments">Command-Line Arguments</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Argument</th>
+              <th scope="col">Short</th>
+              <th scope="col">Description</th>
+              <th scope="col">Default</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>--data-folder</code></td>
+              <td><code>-d</code></td>
+              <td>Directory containing CSV and HTML templates</td>
+              <td><code>data/</code></td>
+            </tr>
+            <tr>
+              <td><code>--config-file</code></td>
+              <td><code>-c</code></td>
+              <td>Path to the JSON configuration file</td>
+              <td><code>data/fmpgc_settings.json</code></td>
+            </tr>
+            <tr>
+              <td><code>--csv-file</code></td>
+              <td><code>-csv</code></td>
+              <td>Path to the people to email in a csv format</td>
+              <td><code>data/fmpgc_members.csv</code></td>
+            </tr>
+            <tr>
+              <td><code>--membershipemail</code></td>
+              <td><code>-m</code></td>
+              <td>Membership email address used for CCing on relevant IT actions <em>(CLI only)</em></td>
+              <td><code>fmpgcmembership@gmail.com</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Example:</strong></p>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Terminal</span>
+          <button type="button" class="copy-btn" aria-label="Copy full CLI example command">Copy</button>
+        </div>
+        <pre><code>fmpgc     --data-folder data/     --config-file data/fmpgc_settings.json     --csv-file    data/fmpgc_members.csv     --membershipemail fmpgcmembership@gmail.com</code></pre>
+      </div>
+
+      <h3 id="menu-options">Menu Options</h3>
+      <p>
+        When launched in CLI mode, the application prompts for the delivery mode (Direct vs. BCC) and displays an interactive menu (the same options are available via dropdown in the GUI):
+      </p>
+
+      <h4>Membership Functions <em>(sent from <code>FMPGC_MEMBERSHIP_EMAIL</code>)</em></h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Description</th>
+              <th scope="col">Default Subject</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>1</code></td>
+              <td>New Member Invite</td>
+              <td><code>FMPGC Invitation to Join!</code></td>
+            </tr>
+            <tr>
+              <td><code>2</code></td>
+              <td>Membership Payment Request</td>
+              <td><code>FMPGC Membership Payment Request!</code></td>
+            </tr>
+            <tr>
+              <td><code>3</code></td>
+              <td>Membership Renewal Invitation</td>
+              <td><code>FMPGC Membership Renewal Invitation!</code></td>
+            </tr>
+            <tr>
+              <td><code>4</code></td>
+              <td>Member Renewed</td>
+              <td><code>FMPGC Membership - Welcome Back!</code></td>
+            </tr>
+            <tr>
+              <td><code>5</code></td>
+              <td>Member Expiring</td>
+              <td><code>FMPGC Membership Expiring</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>IT Functions <em>(sent from <code>FMPGC_IT_EMAIL</code>)</em></h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Description</th>
+              <th scope="col">Default Subject</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>6</code></td>
+              <td>Add New Member</td>
+              <td><code>Welcome to FMPGC!</code></td>
+            </tr>
+            <tr>
+              <td><code>7</code></td>
+              <td>Add New Member (EasyTeam Invite)</td>
+              <td><code>Welcome to FMPGC!</code></td>
+            </tr>
+            <tr>
+              <td><code>8</code></td>
+              <td>Member Expired</td>
+              <td><code>FMPGC Membership Expired - Sorry to see you go!</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Custom &amp; System Functions</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Option</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>9</code></td>
+              <td>Tailored Template Broadcast</td>
+            </tr>
+            <tr>
+              <td><code>0</code></td>
+              <td>Exit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="email-delivery-modes">Email Delivery Modes</h3>
+      <p>At startup (CLI) or via checkbox (GUI), you can choose between Direct and BCC delivery:</p>
+      <ul>
+        <li><strong>Direct Delivery:</strong> Emails are addressed directly to each recipient in the <code>To</code> field. For <code>Add New Member</code> and <code>Add New Member (EasyTeam Invite)</code>, <code>FMPGC_BCC_EMAILS</code> is automatically BCC'd unless the member's <code>Membership Type</code> is <code>Concessionary (FXU)</code> or blank.</li>
+        <li><strong>BCC Delivery:</strong> Recipients are placed in the <code>BCC</code> field rather than <code>To</code>. Ideal for newsletters, club announcements, and bulk communications.</li>
+      </ul>
+
+      <h3 id="tailored-broadcast-emails">Tailored Broadcast Emails</h3>
+      <p>Selecting option <strong>9 (Tailored Template Broadcast)</strong> lets you send custom bulk emails:</p>
+      <ol>
+        <li>Choose any HTML template in your data folder (defaults to <code>membership_broadcast.html</code>).</li>
+        <li>Enter a custom email subject (leaving the subject blank skips sending).</li>
+        <li>Optionally specify a file path for an attachment.</li>
+      </ol>
+      <p>Typical use cases include AGM notifications, club newsletters, safety notices, event announcements, and training updates.</p>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Building & Packaging Standalone Releases -->
+    <section class="doc-section" id="building-packaging-standalone-releases-zip" aria-labelledby="packaging-heading">
+      <h2 id="packaging-heading">Building &amp; Packaging Standalone Releases (.zip)</h2>
+      <p>
+        To deploy the GUI application to non-Python users without requiring them to install Python or manage virtual environments, package the code with <strong>PyInstaller</strong> in <code>--onedir</code> mode and keep the <code>data/</code> folder external so users can edit <code>fmpgc_members.csv</code>, <code>fmpgc_settings.json</code>, and the HTML templates directly.
+      </p>
+
+      <div class="callout" role="note">
+        <p>
+          <span class="callout-title">Important:</span> PyInstaller is not a cross-compiler. You must run the macOS build commands on a Mac to produce <code>fmpgc.app</code>, and run the Windows build commands on a Windows machine to produce <code>fmpgc.exe</code>.
+        </p>
+      </div>
+
+      <h3 id="macos-standalone-build">macOS Standalone Build</h3>
+      <ol>
+        <li>
+          <p><strong>Install build dependencies</strong> in your activated virtual environment (<code>pillow</code> is required so PyInstaller can automatically convert <code>data/fmpgclogo.ico</code> into a macOS <code>.icns</code> bundle icon):</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span>Terminal (macOS)</span>
+              <button type="button" class="copy-btn" aria-label="Copy macOS build dependencies commands">Copy</button>
+            </div>
+            <pre><code>pip install pyinstaller pillow
+pip install --no-build-isolation --no-deps -e .</code></pre>
+          </div>
+        </li>
+        <li>
+          <p><strong>Build the <code>.app</code> bundle</strong> from the repository root:</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span>Terminal (macOS)</span>
+              <button type="button" class="copy-btn" aria-label="Copy macOS PyInstaller build command">Copy</button>
+            </div>
+            <pre><code>pyinstaller --clean --onedir --windowed   --name fmpgc   --paths src   --icon data/fmpgclogo.ico   src/fmpgc_package/fmpgc_gui.py</code></pre>
+          </div>
+        </li>
+        <li>
+          <p><strong>Assemble the release folder and create the <code>.zip</code> archive</strong> (placing <code>data/</code> alongside <code>fmpgc.app</code> rather than inside it):</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span>Terminal (macOS)</span>
+              <button type="button" class="copy-btn" aria-label="Copy macOS zip packaging commands">Copy</button>
+            </div>
+            <pre><code>rm -rf dist/fmpgc_release
+mkdir -p dist/fmpgc_release
+cp -R dist/fmpgc.app dist/fmpgc_release/
+cp -R data dist/fmpgc_release/data
+cd dist &amp;&amp; zip -r fmpgc-0.3.0-mac.zip fmpgc_release/</code></pre>
+          </div>
+        </li>
+      </ol>
+
+      <h3 id="windows-standalone-build-exe">Windows Standalone Build (<code>.exe</code>)</h3>
+      <p>Run the following steps in <strong>PowerShell</strong> on a Windows machine with Python 3.10+ installed:</p>
+      <ol>
+        <li>
+          <p><strong>Create a virtual environment and install dependencies:</strong></p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span>PowerShell (Windows)</span>
+              <button type="button" class="copy-btn" aria-label="Copy Windows environment setup commands">Copy</button>
+            </div>
+            <pre><code>python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install pyinstaller
+pip install --no-build-isolation --no-deps -e .</code></pre>
+          </div>
+        </li>
+        <li>
+          <p><strong>Build the Windows executable</strong> from the repository root (Windows natively supports <code>.ico</code> files without needing Pillow):</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span>PowerShell (Windows)</span>
+              <button type="button" class="copy-btn" aria-label="Copy Windows PyInstaller build command">Copy</button>
+            </div>
+            <pre><code>pyinstaller --clean --onedir --windowed `
+  --name fmpgc `
+  --paths src `
+  --icon data/fmpgclogo.ico `
+  src/fmpgc_package/fmpgc_gui.py</code></pre>
+          </div>
+          <p>This creates <code>distmpgc\</code> containing <code>fmpgc.exe</code> and an <code>_internal\</code> folder holding the Python runtime and libraries.</p>
+        </li>
+        <li>
+          <p><strong>Copy the editable <code>data\</code> folder into the build directory and create the <code>.zip</code> archive:</strong></p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span>PowerShell (Windows)</span>
+              <button type="button" class="copy-btn" aria-label="Copy Windows zip packaging commands">Copy</button>
+            </div>
+            <pre><code>Copy-Item -Path "data" -Destination "distmpgc\data" -Recurse -Force
+Compress-Archive -Path "distmpgc" -DestinationPath "distmpgc-0.3.0-win.zip" -Force</code></pre>
+          </div>
+        </li>
+      </ol>
+
+      <h3 id="distributing-running-the-zip-release">Distributing &amp; Running the Zip Release</h3>
+      <p>The resulting <code>.zip</code> file extracts to a self-contained folder structure:</p>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Release Folder Layout</span>
+        </div>
+        <pre><code>fmpgc_release/ (or fmpgc\)
+├── fmpgc.app (macOS) / fmpgc.exe + _internal\ (Windows)
+├── data/
+│   ├── fmpgc_members.csv
+│   ├── fmpgc_settings.json
+│   ├── fmpgclogo.ico
+│   └── membership_*.html
+└── fmpgc_logs.jsonl          &lt;-- Generated automatically at runtime</code></pre>
+      </div>
+
+      <ul>
+        <li><strong>Extract before running:</strong> Users must extract the entire <code>.zip</code> archive to a permanent folder (such as <code>Desktop</code> or <code>Documents</code>) before launching the application. Running the executable directly from inside a zip preview window will prevent it from finding the <code>data/</code> folder.</li>
+        <li><strong>macOS Gatekeeper note:</strong> Because the <code>.app</code> is unsigned, macOS may quarantine it when downloaded and isolate it from the adjacent <code>data/</code> folder. If double-clicking <code>fmpgc.app</code> fails to load <code>data/</code>, the user can right-click <code>fmpgc.app</code> and select <strong>Open</strong>, or run <code>xattr -cr /path/to/fmpgc_release</code> in Terminal once.</li>
+        <li><strong>Windows SmartScreen note:</strong> On first launch, Windows Defender SmartScreen may display <em>"Windows protected your PC"</em>. Click <strong>More info &gt; Run anyway</strong> to start the application.</li>
+      </ul>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Email Templates -->
+    <section class="doc-section" id="email-templates" aria-labelledby="templates-heading">
+      <h2 id="templates-heading">Email Templates</h2>
+      <p>The following HTML templates are expected in the <code>data/</code> directory:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Template File</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>membership_invite_to_join_template.html</code></td>
+              <td>Invite a prospective member to join</td>
+            </tr>
+            <tr>
+              <td><code>membership_payment_request_template.html</code></td>
+              <td>Request membership payment</td>
+            </tr>
+            <tr>
+              <td><code>membership_invite_to_renew_template.html</code></td>
+              <td>Send a renewal invitation</td>
+            </tr>
+            <tr>
+              <td><code>membership_renewed_template.html</code></td>
+              <td>Confirm a completed renewal</td>
+            </tr>
+            <tr>
+              <td><code>membership_expiring_template.html</code></td>
+              <td>Notify of upcoming membership expiry</td>
+            </tr>
+            <tr>
+              <td><code>membership_expired_template.html</code></td>
+              <td>Notify of expired membership</td>
+            </tr>
+            <tr>
+              <td><code>membership_add_new_member_template.html</code></td>
+              <td>Welcome email for new members</td>
+            </tr>
+            <tr>
+              <td><code>membership_add_new_member_easyteam_invite_template.html</code></td>
+              <td>Welcome email with EasyTeam invitation</td>
+            </tr>
+            <tr>
+              <td><code>membership_broadcast.html</code></td>
+              <td>Default template for custom broadcasts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Logging & Rate Limiting -->
+    <section class="doc-section" id="logging-rate-limiting" aria-labelledby="logging-heading">
+      <h2 id="logging-heading">Logging &amp; Rate Limiting</h2>
+
+      <h3>Activity Logs</h3>
+      <p>
+        All email activity is recorded in <strong>JSON Lines</strong> format in <code>fmpgc_logs.jsonl</code> (alongside general application logs in <code>fmpgc.log</code>).
+      </p>
+      <p>Example <code>fmpgc_logs.jsonl</code> entry:</p>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>JSON Lines</span>
+          <button type="button" class="copy-btn" aria-label="Copy example JSONL log entry">Copy</button>
+        </div>
+        <pre><code>{
+    "timestamp": "2026-11-21T12:00:00Z",
+    "logger_name": "fmpgc",
+    "level": "INFO",
+    "to": "user@example.com",
+    "action": "MEMBER_RENEWED",
+    "result": "Success",
+    "message": "from:membership@fmpgc.org"
+}</code></pre>
+      </div>
+
+      <p>Each entry captures the timestamp, recipient, action performed, delivery result, sender account, and any CC/BCC recipients.</p>
+
+      <h3>Gmail API Rate-Limit Protection</h3>
+      <p>
+        To avoid hitting Gmail API rate limits during large mailings, the script automatically pauses for <strong>60 seconds after every 60 emails</strong>:
+      </p>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Python</span>
+          <button type="button" class="copy-btn" aria-label="Copy Python rate limit snippet">Copy</button>
+        </div>
+        <pre><code>if count % 60 == 0:
+    time.sleep(60)</code></pre>
+      </div>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Project Structure -->
+    <section class="doc-section" id="project-structure" aria-labelledby="structure-heading">
+      <h2 id="structure-heading">Project Structure</h2>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span>Directory Tree</span>
+        </div>
+        <pre><code>.
+├── data/
+│   ├── fmpgc_members.csv
+│   ├── fmpgc_settings.json
+│   ├── fmpgclogo.ico
+│   ├── membership_add_new_member_easyteam_invite_template.html
+│   ├── membership_add_new_member_template.html
+│   ├── membership_broadcast.html
+│   ├── membership_expired_template.html
+│   ├── membership_expiring_template.html
+│   ├── membership_invite_to_join_template.html
+│   ├── membership_invite_to_renew_template.html
+│   ├── membership_payment_request_template.html
+│   └── membership_renewed_template.html
+├── src/
+│   └── fmpgc_package/
+│       ├── __init__.py
+│       ├── config_utils.py
+│       ├── email_utils.py
+│       ├── fmpgc.py
+│       ├── fmpgc_classes.py
+│       └── fmpgc_gui.py
+├── fmpgc_logs.jsonl
+├── MANIFEST.in
+├── pyproject.toml
+├── README.md
+└── requirements.txt</code></pre>
+      </div>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Security -->
+    <section class="doc-section" id="security" aria-labelledby="security-heading">
+      <h2 id="security-heading">Security</h2>
+      <p>Never commit sensitive club or authentication files to version control (ensure these are listed in <code>.gitignore</code>):</p>
+      <ul>
+        <li>Gmail API credentials (<code>credentials_*.json</code>)</li>
+        <li>OAuth token files (<code>token_*.json</code>)</li>
+        <li>Production member data (<code>fmpgc_members.csv</code>)</li>
+        <li>Real membership exports or log files containing member emails (<code>fmpgc_logs.jsonl</code>)</li>
+        <li>Live configuration files (<code>data/fmpgc_settings.json</code>)</li>
+      </ul>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Future Enhancements -->
+    <section class="doc-section" id="future-enhancements" aria-labelledby="enhancements-heading">
+      <h2 id="enhancements-heading">Future Enhancements</h2>
+      <ul>
+        <li>Scheduled mailings</li>
+        <li>Membership expiry reporting</li>
+        <li>Automated CSV validation tool</li>
+        <li>Enhanced Gmail quota management</li>
+        <li>Audit reporting dashboard</li>
+      </ul>
+
+      <div class="section-top-link"><a href="#top">Back to top</a></div>
+    </section>
+
+    <!-- Licence & Author -->
+    <section class="doc-section" id="licence-author" aria-labelledby="licence-heading">
+      <h2 id="licence-heading">Licence &amp; Author</h2>
+      <p><strong>Licence:</strong> Internal use for Flushing &amp; Mylor Pilot Gig Club (FMPGC).</p>
+      <p><strong>Author:</strong> Jon Bulman</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Flushing &amp; Mylor Pilot Gig Club (FMPGC)</strong> &mdash; Internal documentation by Jon Bulman</p>
+      <a href="#top" class="footer-btn">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var wrapper = button.closest('.code-block-wrapper');
+        var codeEl = wrapper ? wrapper.querySelector('pre code') : null;
+        if (!codeEl || !navigator.clipboard) {
+          return;
+        }
+        navigator.clipboard.writeText(codeEl.textContent).then(function () {
+          var originalText = button.textContent;
+          button.textContent = 'Copied';
+          setTimeout(function () {
+            button.textContent = originalText;
+          }, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
