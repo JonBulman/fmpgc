@@ -2,7 +2,7 @@
 
 A Python-based email automation tool for managing membership communications for **Flushing & Mylor Pilot Gig Club (FMPGC)**.
 
-The application reads member details from a CSV file, merges member-specific data into HTML email templates, and sends personalised emails via the Gmail API. It supports routine membership administration—including new member invitations, payment requests, renewal reminders, onboarding emails, expiry notifications, and custom bulk broadcasts.
+The application reads member details from a CSV file, merges member-specific data into HTML email templates, and sends personalised emails via the Gmail API. It includes both a desktop GUI (`fmpgc_gui.py`) and a command-line interface (`fmpgc.py`), supporting routine membership administration—including new member invitations, payment requests, renewal reminders, onboarding emails, expiry notifications, and custom bulk broadcasts.
 
 ## Table of Contents
 
@@ -18,6 +18,10 @@ The application reads member details from a CSV file, merges member-specific dat
   * [Menu Options](#menu-options)
   * [Email Delivery Modes](#email-delivery-modes)
   * [Tailored Broadcast Emails](#tailored-broadcast-emails)
+* [Building & Packaging Standalone Releases (.zip)](#building--packaging-standalone-releases-zip)
+  * [macOS Standalone Build](#macos-standalone-build)
+  * [Windows Standalone Build (.exe)](#windows-standalone-build-exe)
+  * [Distributing & Running the Zip Release](#distributing--running-the-zip-release)
 * [Email Templates](#email-templates)
 * [Logging & Rate Limiting](#logging--rate-limiting)
 * [Project Structure](#project-structure)
@@ -153,7 +157,7 @@ Because the application sends emails via the Gmail API from two accounts (IT and
 
 By default, the application loads its configuration from `data/fmpgc_settings.json`.
 
-### Example `data/settings.json`
+### Example `data/fmpgc_settings.json`
 
 ```json
 {
@@ -210,6 +214,14 @@ John Smith,john@example.com,https://example.com/invite/456,Concessionary (FXU)
 
 ### Running the Application
 
+**GUI Mode (Recommended for desktop use):**
+
+```bash
+python src/fmpgc_package/fmpgc_gui.py
+```
+
+**CLI Mode:**
+
 If installed as a package:
 
 ```bash
@@ -226,10 +238,10 @@ python src/fmpgc_package/fmpgc.py
 
 | Argument            | Short  | Description | Default |
 | ------------------- | ------ | ----- | ----- |
-| `--data-folder`     | `-d`   | Directory containing CSV and HTML templates *(include trailing slash)* | `data/` |
+| `--data-folder`     | `-d`   | Directory containing CSV and HTML templates | `data/` |
 | `--config-file`     | `-c`   | Path to the JSON configuration file         | `data/fmpgc_settings.json` |
 | `--csv-file`        | `-csv` | Path to the people to email in a csv format | `data/fmpgc_members.csv`   |
-| `--membershipemail` | `-m`   | Membership email address used for CCing on relevant IT actions   | `fmpgcmembership@gmail.com` |
+| `--membershipemail` | `-m`   | Membership email address used for CCing on relevant IT actions *(CLI only)* | `fmpgcmembership@gmail.com` |
 
 **Example:**
 
@@ -243,7 +255,7 @@ fmpgc \
 
 ### Menu Options
 
-When launched, the application prompts for the delivery mode (Direct vs. BCC) and displays an interactive menu:
+When launched in CLI mode, the application prompts for the delivery mode (Direct vs. BCC) and displays an interactive menu (the same options are available via dropdown in the GUI):
 
 #### Membership Functions *(sent from `FMPGC_MEMBERSHIP_EMAIL`)*
 
@@ -272,14 +284,10 @@ When launched, the application prompts for the delivery mode (Direct vs. BCC) an
 
 ### Email Delivery Modes
 
-At startup, you will be prompted:
+At startup (CLI) or via checkbox (GUI), you can choose between Direct and BCC delivery:
 
-```text
-Send Email as BCC to recipient? (non-blank is yes)? ->
-```
-
-* **Direct Delivery (leave blank):** Emails are addressed directly to each recipient in the `To` field. For `Add New Member` and `Add New Member (EasyTeam Invite)`, `FMPGC_BCC_EMAILS` is automatically BCC'd unless the member's `Membership Type` is `Concessionary (FXU)` or blank.
-* **BCC Delivery (enter any character):** Recipients are placed in the `BCC` field rather than `To`. Ideal for newsletters, club announcements, and bulk communications.
+* **Direct Delivery:** Emails are addressed directly to each recipient in the `To` field. For `Add New Member` and `Add New Member (EasyTeam Invite)`, `FMPGC_BCC_EMAILS` is automatically BCC'd unless the member's `Membership Type` is `Concessionary (FXU)` or blank.
+* **BCC Delivery:** Recipients are placed in the `BCC` field rather than `To`. Ideal for newsletters, club announcements, and bulk communications.
 
 ### Tailored Broadcast Emails
 
@@ -290,6 +298,93 @@ Selecting option **9 (Tailored Template Broadcast)** lets you send custom bulk e
 3. Optionally specify a file path for an attachment.
 
 Typical use cases include AGM notifications, club newsletters, safety notices, event announcements, and training updates.
+
+## Building & Packaging Standalone Releases (.zip)
+
+To deploy the GUI application to non-Python users without requiring them to install Python or manage virtual environments, package the code with **PyInstaller** in `--onedir` mode and keep the `data/` folder external so users can edit `fmpgc_members.csv`, `fmpgc_settings.json`, and the HTML templates directly.
+
+> **Important:** PyInstaller is not a cross-compiler. You must run the macOS build commands on a Mac to produce `fmpgc.app`, and run the Windows build commands on a Windows machine to produce `fmpgc.exe`.
+
+### macOS Standalone Build
+
+1. **Install build dependencies** in your activated virtual environment (`pillow` is required so PyInstaller can automatically convert `data/fmpgclogo.ico` into a macOS `.icns` bundle icon):
+
+   ```bash
+   pip install pyinstaller pillow
+   pip install --no-build-isolation --no-deps -e .
+   ```
+
+2. **Build the `.app` bundle** from the repository root:
+
+   ```bash
+   pyinstaller --clean --onedir --windowed \
+     --name fmpgc \
+     --paths src \
+     --icon data/fmpgclogo.ico \
+     src/fmpgc_package/fmpgc_gui.py
+   ```
+
+3. **Assemble the release folder and create the `.zip` archive** (placing `data/` alongside `fmpgc.app` rather than inside it):
+
+   ```bash
+   rm -rf dist/fmpgc_release
+   mkdir -p dist/fmpgc_release
+   cp -R dist/fmpgc.app dist/fmpgc_release/
+   cp -R data dist/fmpgc_release/data
+   cd dist && zip -r fmpgc-0.3.0-mac.zip fmpgc_release/
+   ```
+
+### Windows Standalone Build (`.exe`)
+
+Run the following steps in **PowerShell** on a Windows machine with Python 3.10+ installed:
+
+1. **Create a virtual environment and install dependencies:**
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   pip install pyinstaller
+   pip install --no-build-isolation --no-deps -e .
+   ```
+
+2. **Build the Windows executable** from the repository root (Windows natively supports `.ico` files without needing Pillow):
+
+   ```powershell
+   pyinstaller --clean --onedir --windowed `
+     --name fmpgc `
+     --paths src `
+     --icon data/fmpgclogo.ico `
+     src/fmpgc_package/fmpgc_gui.py
+   ```
+
+   This creates `dist\fmpgc\` containing `fmpgc.exe` and an `_internal\` folder holding the Python runtime and libraries.
+
+3. **Copy the editable `data\` folder into the build directory and create the `.zip` archive:**
+
+   ```powershell
+   Copy-Item -Path "data" -Destination "dist\fmpgc\data" -Recurse -Force
+   Compress-Archive -Path "dist\fmpgc" -DestinationPath "dist\fmpgc-0.3.0-win.zip" -Force
+   ```
+
+### Distributing & Running the Zip Release
+
+The resulting `.zip` file extracts to a self-contained folder structure:
+
+```text
+fmpgc_release/ (or fmpgc\)
+├── fmpgc.app (macOS) / fmpgc.exe + _internal\ (Windows)
+├── data/
+│   ├── fmpgc_members.csv
+│   ├── fmpgc_settings.json
+│   ├── fmpgclogo.ico
+│   └── membership_*.html
+└── fmpgc_logs.jsonl          <-- Generated automatically at runtime
+```
+
+* **Extract before running:** Users must extract the entire `.zip` archive to a permanent folder (such as `Desktop` or `Documents`) before launching the application. Running the executable directly from inside a zip preview window will prevent it from finding the `data/` folder.
+* **macOS Gatekeeper note:** Because the `.app` is unsigned, macOS may quarantine it when downloaded and isolate it from the adjacent `data/` folder. If double-clicking `fmpgc.app` fails to load `data/`, the user can right-click `fmpgc.app` and select **Open**, or run `xattr -cr /path/to/fmpgc_release` in Terminal once.
+* **Windows SmartScreen note:** On first launch, Windows Defender SmartScreen may display *"Windows protected your PC"*. Click **More info > Run anyway** to start the application.
 
 ## Email Templates
 
@@ -345,6 +440,7 @@ if count % 60 == 0:
 ├── data/
 │   ├── fmpgc_members.csv
 │   ├── fmpgc_settings.json
+│   ├── fmpgclogo.ico
 │   ├── membership_add_new_member_easyteam_invite_template.html
 │   ├── membership_add_new_member_template.html
 │   ├── membership_broadcast.html
@@ -360,7 +456,8 @@ if count % 60 == 0:
 │       ├── config_utils.py
 │       ├── email_utils.py
 │       ├── fmpgc.py
-│       └── fmpgc_classes.py
+│       ├── fmpgc_classes.py
+│       └── fmpgc_gui.py
 ├── fmpgc_logs.jsonl
 ├── MANIFEST.in
 ├── pyproject.toml
@@ -380,9 +477,7 @@ Never commit sensitive club or authentication files to version control (ensure t
 
 ## Future Enhancements
 
-* Dry-run / preview mode before sending bulk emails
 * Scheduled mailings
-* GUI interface
 * Membership expiry reporting
 * Automated CSV validation tool
 * Enhanced Gmail quota management
