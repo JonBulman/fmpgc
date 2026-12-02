@@ -30,6 +30,7 @@ from fmpgc_package import (
     setup_environment,
 )
 
+from fmpgc_package.config_utils import APP_DIR
 
 # ----------------------------------------------------------------------
 # FMPGC Club Colour Palette & Typography (from FMPGC_Style_Guide.md)
@@ -97,8 +98,8 @@ class FMPGCGuiApp:
         self.bcc_mode_var = tk.BooleanVar(value=False)
 
         # Tailored template variables
-        self.broadcast_template_var = tk.StringVar(value="membership_broadcast.html")
-        self.custom_subject_var = tk.StringVar(value="")
+        self.broadcast_template_var = tk.StringVar(value=fmpgc_classes.OPTION_DEFINITIONS[fmpgc_classes.Option.TAILORED_TEMPLATE][3])
+        self.custom_subject_var = tk.StringVar(value=fmpgc_classes.OPTION_DEFINITIONS[fmpgc_classes.Option.TAILORED_TEMPLATE][2])
         self.attachment_var = tk.StringVar(value="")
         self.status_var = tk.StringVar(value="Ready. Load configuration and members CSV to begin.")
 
@@ -882,17 +883,6 @@ class FMPGCGuiApp:
 
         # 3. Load HTML Templates
         loaded_templates = config_utils.load_templates(data_folder)
-        #try:
-        #    for key, filename in fmpgc_classes.TEMPLATE_FILE.items():
-        #        html_path = Path(data_folder) / filename
-        #        loaded_templates[key] = html_path.read_text(encoding="utf-8")
-        #except OSError as e:
-        #    msg = f"Error reading template file: {e}"
-        #    self.log(msg, is_error=True)
-        #    self.status_var.set(msg)
-        #    if not silent_if_missing:
-        #        messagebox.showerror("Template error", msg)
-        #    return
 
         self.templates = loaded_templates
         self.log(f"Loaded {len(self.templates)} standard HTML templates from [{data_folder}].")
@@ -1167,9 +1157,24 @@ class FMPGCGuiApp:
 
 def main():
     parser = argparse.ArgumentParser(description="FMPGC Membership Communication & Administration System (GUI)")
-    parser.add_argument("--data-folder", "-d", type=str, default="data/", help="Data folder location")
-    parser.add_argument("--config-file", "-c", type=str, default="data/fmpgc_settings.json", help="Location of the config file")
-    parser.add_argument("--csv-file", "-csv", type=str, default="data/fmpgc_members.csv", help="Location of the CSV file")
+    parser.add_argument(
+        "--data-folder", "-d",
+        type=str,
+        default=str(APP_DIR / "data"),
+        help="Location of the data folder",
+    )
+    parser.add_argument(
+        "--config-file", "-c",
+        type=str,
+        default=str(APP_DIR / "data" / "fmpgc_settings.json"),
+        help="Location of the config file",
+    )
+    parser.add_argument(
+        "--csv-file", "-csv",
+        type=str,
+        default=str(APP_DIR / "data" / "fmpgc_members.csv"),
+        help="Location of the CSV file",
+    )
     args = parser.parse_args()
 
     root = tk.Tk()

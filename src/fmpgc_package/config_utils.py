@@ -11,7 +11,23 @@ import pandas as pd
 from dotenv import load_dotenv
 
 from fmpgc_package import fmpgc_classes
-    
+
+
+if getattr(sys, "frozen", False):
+    exe_path = Path(sys.executable).resolve()
+    # Step out of fmpgc.app/Contents/MacOS/ to reach fmpgc_release/
+    if sys.platform == "darwin" and exe_path.parts[-3:-1] == ("Contents", "MacOS"):
+        APP_DIR = exe_path.parents[3]
+    else:
+        APP_DIR = exe_path.parent
+else:
+    APP_DIR = Path(__file__).resolve().parents[2]
+
+DATA_DIR = APP_DIR / "data"
+MEMBERS_CSV = DATA_DIR / "fmpgc_members.csv"
+SETTINGS_JSON = DATA_DIR / "fmpgc_settings.json"
+LOG_FILE = APP_DIR / "fmpgc_logs.jsonl"
+
 def setup_environment():
     load_dotenv()
 
@@ -19,7 +35,7 @@ def setup_environment():
 def load_config(configfile):
     if getattr(sys, 'frozen', False):
         # Running as compiled .exe
-        configPath = os.path.join(os.path.dirname(sys.executable), configfile)
+        configPath = os.path.join(APP_DIR, configfile)
     else:
         # Running as .py script
             cwd = os.getcwd()
@@ -134,7 +150,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(message)s',
     handlers=[
-        logging.FileHandler('fmpgc_logs.jsonl', mode='a'), # Save to file
+        logging.FileHandler(LOG_FILE, mode='a'), # Save to file
         #logging.StreamHandler()                             # Also print to console (optional)
     ]
 )

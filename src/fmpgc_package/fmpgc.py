@@ -15,6 +15,7 @@ from fmpgc_package import config_utils, setup_environment
 from fmpgc_package import send_email
 from fmpgc_package import get_menu_option
 from fmpgc_package import fmpgc_classes
+from fmpgc_package.config_utils import APP_DIR
 
 def main():
     # This ensures every time the script starts, it prints a clear timestamp
@@ -24,27 +25,26 @@ def main():
     setup_environment()
 
     parser = argparse.ArgumentParser(description="FMPGC Membership Communication & Administration System")
+
+    # Inside main():
     parser.add_argument(
-        "--data-folder",
-        "-d",
-        help="Data folder location",
+        "--data-folder", "-d",
         type=str,
-        default="data/"
-        )
+        default=str(APP_DIR / "data"),
+        help="Location of the data folder",
+    )
     parser.add_argument(
-        "--config-file",
-        "-c",
+        "--config-file", "-c",
+        type=str,
+        default=str(APP_DIR / "data" / "fmpgc_settings.json"),
         help="Location of the config file",
-        type=str,
-        default="data/fmpgc_settings.json"
-        )
+    )
     parser.add_argument(
-        "--csv-file",
-        "-csv",
-        help="Location of the CSV file",
+        "--csv-file", "-csv",
         type=str,
-        default="data/fmpgc_members.csv"
-        )    
+        default=str(APP_DIR / "data" / "fmpgc_members.csv"),
+        help="Location of the CSV file",
+    )
     args = parser.parse_args()
 
     print(f"Config file: [{args.config_file}]")
