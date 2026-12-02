@@ -14,7 +14,17 @@ authors = [
 
 dependencies = [
     "pandas>=2.0",
-    # Add any other packages from requirements.txt here (e.g. Google API libraries)
+    "google-api-python-client>=2.100.0",
+    "google-auth>=2.20.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+build = [
+    "pyinstaller>=6.0",
+    "pillow>=10.0",
 ]
 
 [tool.setuptools.packages.find]
