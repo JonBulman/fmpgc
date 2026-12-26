@@ -995,7 +995,7 @@ class FMPGCGuiApp:
     # ------------------------------------------------------------------
     def start_sending(self):
         df = self.csv_data
-        if self.config is None or df is None or df.empty:
+        if self.settings is None or df is None or df.empty:
             messagebox.showwarning("Not ready", "Please load configuration, templates and CSV data first.")
             return
 
@@ -1025,7 +1025,7 @@ class FMPGCGuiApp:
 
         self.worker_thread = threading.Thread(
             target=self._send_worker,
-            args=(df.copy(), option, subject, template_html, attachment, bcc_mode),
+            args=(df.copy(), option, subject, template_html, attachment, bcc_mode, self.settings),
             daemon=True,
         )
         self.worker_thread.start()
