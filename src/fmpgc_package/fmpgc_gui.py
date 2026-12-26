@@ -10,12 +10,10 @@ Run with: python -m fmpgc_package.fmpgc_gui
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-import argparse
 import os
 import queue
 import sys
 import threading
-import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
@@ -25,12 +23,10 @@ import pandas as pd
 # Local package imports
 from fmpgc_package import (
     config_utils,
+    email_utils,
     fmpgc_classes,
-    send_email,
     setup_environment,
 )
-
-from fmpgc_package.config_utils import APP_DIR
 
 # ----------------------------------------------------------------------
 # FMPGC Club Colour Palette & Typography (from FMPGC_Style_Guide.md)
@@ -812,6 +808,7 @@ class FMPGCGuiApp:
     # ------------------------------------------------------------------
     # Data Loading
     # ------------------------------------------------------------------
+# In load_all_data():
     def load_all_data(self, silent_if_missing: bool = False):
         config_path = self.config_file_var.get().strip()
         data_folder = self.data_folder_var.get().strip()
@@ -827,18 +824,12 @@ class FMPGCGuiApp:
                 messagebox.showerror("Configuration error", msg)
             return
 
-        self.it_credentials = config_utils.get_variable("GOOGLE_FMPGC_IT_CREDENTIALS", self.config)
-        self.it_token_file = config_utils.get_variable("GOOGLE_FMPGC_IT_TOKEN", self.config)
-        self.membership_credentials = config_utils.get_variable("GOOGLE_FMPGC_MEMBERSHIP_CREDENTIALS", self.config)
-        self.membership_token_file = config_utils.get_variable("GOOGLE_FMPGC_MEMBERSHIP_TOKEN", self.config)
-        self.fmpgc_it_email = config_utils.get_variable("FMPGC_IT_EMAIL", self.config)
-        self.fmpgc_membership_email = config_utils.get_variable("FMPGC_MEMBERSHIP_EMAIL", self.config)
-        self.bcc_emails = config_utils.get_variable("FMPGC_BCC_EMAILS", self.config)
-        self.log(f"Loaded config [{config_path}] | BCC emails: [{self.bcc_emails}]")
+        self.settings = config_utils.AppSettings.from_config(self.config)
+        self.log(f"Loaded config [{config_path}] | BCC emails: [{self.settings.bcc_emails}]")
 
         # 2. Load CSV
         try:
-            df = pd.read_csv(csv_path, encoding="cp1252")
+            df = config_utils.load_members_csv(csv_path)
         except OSError as e:
             msg = f"Error reading CSV file [{csv_path}]: {e}"
             self.log(msg, is_error=True)
@@ -846,12 +837,8 @@ class FMPGCGuiApp:
             if not silent_if_missing:
                 messagebox.showerror("CSV error", msg)
             return
-
-        df = df.dropna(how="all")
-        required_columns = {"Name", "Email", "Invite Link"}
-        missing_columns = required_columns - set(df.columns)
-        if missing_columns:
-            msg = f"CSV is missing required columns: {', '.join(sorted(missing_columns))}"
+        except ValueError as e:
+            msg = str(e)
             self.log(msg, is_error=True)
             self.status_var.set(msg)
             messagebox.showerror("CSV validation error", msg)
@@ -882,9 +869,16 @@ class FMPGCGuiApp:
         self.log(f"Loaded {len(df)} rows from [{csv_path}]. Available variables: {col_names}")
 
         # 3. Load HTML Templates
-        loaded_templates = config_utils.load_templates(data_folder)
+        try:
+            self.templates = config_utils.load_templates(data_folder)
+        except OSError as e:
+            msg = f"Error reading template file: [{e}]"
+            self.log(msg, is_error=True)
+            self.status_var.set(msg)
+            if not silent_if_missing:
+                messagebox.showerror("Template error", msg)
+            return
 
-        self.templates = loaded_templates
         self.log(f"Loaded {len(self.templates)} standard HTML templates from [{data_folder}].")
         self.status_var.set(f"Ready — {len(df)} members loaded.")
 
@@ -1042,107 +1036,37 @@ class FMPGCGuiApp:
         self.status_var.set("Stopping...")
 
     def _send_worker(
-        self,
-        df: pd.DataFrame,
-        option,
-        subject: str,
-        template_html: str,
-        attachment: str,
-        email_bcc: bool,
-    ):
-        cc = None
-        if option in fmpgc_classes.IT_OPTIONS:
-            credentials = self.it_credentials
-            token_file = self.it_token_file
-            from_email = self.fmpgc_it_email
-            if option in fmpgc_classes.CC_MEMBERSHIP_OPTIONS:
-                cc = self.fmpgc_membership_email
-        else:
-            credentials = self.membership_credentials
-            token_file = self.membership_token_file
-            from_email = self.fmpgc_membership_email
-
+            self,
+            df: pd.DataFrame,
+            option: fmpgc_classes.Option,
+            subject: str,
+            template_html: str,
+            attachment: str,
+            email_bcc: bool,
+            settings: config_utils.AppSettings,
+        ):
         total = len(df)
         count = 0
-
-        self.log(f"Starting batch: {option.name} | From: {from_email} | Count: {total}")
-
-        for _index, row in df.iterrows():
-            if self.stop_event.is_set():
-                self.log(f"Batch stopped by user after {count}/{total} emails.")
-                break
-
-            name = row["Name"]
-            email_address = row["Email"]
-            raw_type = row["Membership Type"] if "Membership Type" in row.index else ""
-            membership_type = "" if pd.isna(raw_type) else str(raw_type)
-
-            if email_bcc:
-                if option in (
-                    fmpgc_classes.Option.ADD_NEW_MEMBER,
-                    fmpgc_classes.Option.ADD_NEW_MEMBER_EASYTEAM,
-                ):
-                    bcc = f"{email_address},{self.bcc_emails}"
-                else:
-                    bcc = email_address
-                recipient_to = None
-            else:
-                if membership_type not in ("Concessionary (FXU)", "") and option in (
-                    fmpgc_classes.Option.ADD_NEW_MEMBER,
-                    fmpgc_classes.Option.ADD_NEW_MEMBER_EASYTEAM,
-                ):
-                    bcc = self.bcc_emails
-                else:
-                    bcc = None
-                recipient_to = email_address
-
-            count += 1
-            if count % 60 == 0:
-                self.log("Rate-limit pause: sleeping 60 seconds to avoid Gmail API limits...")
-                for _ in range(60):
-                    if self.stop_event.is_set():
-                        break
-                    time.sleep(1)
-                if self.stop_event.is_set():
-                    self.log(f"Batch stopped by user during rate-limit pause ({count - 1}/{total}).")
-                    break
-
-            email_body = config_utils.template_edit_html(row, template_html)
-
-            try:
-                email_result = send_email(
-                    credentials,
-                    token_file,
-                    recipient_to,
-                    subject,
-                    email_body,
-                    cc,
-                    bcc,
-                    attachment,
-                )
-            except Exception as e:
-                email_result = f"ERROR: {e}"
-                self.log(f"Failed sending to {name} ({email_address}): {e}", is_error=True)
-            else:
-                self.log(f"[{count}/{total}] Sent to {name} ({email_address}) -> {email_result}")
-
-            fromcc = f"from:{from_email}"
-            if cc:
-                fromcc += f" cc:{cc}"
-            if bcc:
-                fromcc += f" bcc:{bcc}"
-
-            self.message_log.messagelog(
-                str(recipient_to),
-                fromcc,
-                action=option.name,
-                result=email_result,
+        try:
+            count = email_utils.send_email_batch(
+                df=df,
+                option=option,
+                subject=subject,
+                template_html=template_html,
+                settings=settings,
+                message_log=self.message_log,
+                attachment=attachment,
+                email_bcc=email_bcc,
+                stop_event=self.stop_event,
+                on_log=self.log,
+                on_progress=lambda c, t, name: self.root.after(
+                    0, self._update_progress, c, t, name
+                ),
             )
-
-            self.root.after(0, self._update_progress, count, total, option.name)
-
-        self.log(f"Processed {count} emails for option: {option.name}\n")
-        self.root.after(0, self._finish_sending, count, total, option.name)
+        except Exception as e:
+            self.log(f"Unexpected batch error: {e}", is_error=True)
+        finally:
+            self.root.after(0, self._finish_sending, count, total, option.name)
 
     def _update_progress(self, count: int, total: int, option_name: str):
         self.progress.configure(value=count)
@@ -1156,26 +1080,9 @@ class FMPGCGuiApp:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FMPGC Membership Communication & Administration System (GUI)")
-    parser.add_argument(
-        "--data-folder", "-d",
-        type=str,
-        default=str(APP_DIR / "data"),
-        help="Location of the data folder",
+    args = config_utils.parse_common_args(
+        "FMPGC Membership Communication & Administration System (GUI)"
     )
-    parser.add_argument(
-        "--config-file", "-c",
-        type=str,
-        default=str(APP_DIR / "data" / "fmpgc_settings.json"),
-        help="Location of the config file",
-    )
-    parser.add_argument(
-        "--csv-file", "-csv",
-        type=str,
-        default=str(APP_DIR / "data" / "fmpgc_members.csv"),
-        help="Location of the CSV file",
-    )
-    args = parser.parse_args()
 
     root = tk.Tk()
     FMPGCGuiApp(
